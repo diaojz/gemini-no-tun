@@ -1,0 +1,5 @@
+# 不用 Clash Verge Rev 的 mihomo 内核用户（Mihomo Party、ClashX Meta、裸 mihomo 等）：
+# 把下面加进配置顶层，proxy 改成你配置里真实存在的代理组名。
+tunnels:
+  - { network: [tcp], address: 127.77.0.1:443, target: www.googleapis.com:443, proxy: 节点选择 }
+  - { network: [tcp], address: 127.77.0.1:80,  target: www.googleapis.com:80,  proxy: 节点选择 }
