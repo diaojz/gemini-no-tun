@@ -38,8 +38,8 @@ cp "$DIR"/guard.sh "$DIR"/install.sh "$DIR"/io.github.gemini-no-tun.plist "$STAG
 if sudo -n true 2>/dev/null || [ -t 0 ]; then
   sudo bash "$STAGE/install.sh"
 else
-  osascript -e "do shell script \"bash '$STAGE/install.sh'\" with administrator privileges" \
-    || die "未获得管理员权限"
+  out=$(osascript -e "do shell script \"bash '$STAGE/install.sh'\" with administrator privileges") || die "未获得管理员权限"
+  printf '%s\n' "$out" | tr '\r' '\n'
 fi
 
 # 3. Clash 转发配置
@@ -58,7 +58,7 @@ if [ -f "$VERGE_SCRIPT" ]; then
         exit 3 unless @m; my $p = $m[-1];
         print substr($_, 0, $p), $s, substr($_, $p);
       ' "$VERGE_SCRIPT" > "$OUT"; then
-      cat "$OUT" > "$VERGE_SCRIPT"; echo "✅ 已写入 Verge 全局扩展脚本（备份：$BAK）"
+      cat "$OUT" > "$VERGE_SCRIPT"; echo "✅ 已写入 Verge 全局扩展脚本（备份：${BAK}）"
     else
       echo "⚠️  没找到 main() 里的 return config，未修改。请按 README 手动粘贴 clash/verge-script.js"
     fi
